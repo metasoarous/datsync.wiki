@@ -1,4 +1,3 @@
-# The vision
 
 This is really just a peice of the vision.
 But I'll put it here until there's another place for the vision as a whole.
