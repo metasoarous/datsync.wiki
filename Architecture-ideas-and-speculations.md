@@ -1,0 +1,231 @@
+## Client/Server real-time data sync for FRP apps
+
+The following is based on the excellent post by Tonsky [the web after tomorrow](http://tonsky.me/blog/the-web-after-tomorrow/)
+
+"What we need here is probably a new query language, something like reversible SQL. We need our hypothetical ReversibleQL to run efficiently in both directions. To get these properties, ReversibleQL would probably have to be much simpler and more limiting than SQL. Or it might be two different languages. I don’t know."
+
+"The second catch is that filters and subscriptions change over time. This is not a performance problem (usually), but more of an organizational one. How do you track subscriptions? How to detect dead ones and how to collect garbage? On a client we can benefit from a insufficiently praised React feature: *component lifecycles*." 
+
+"By listening for _didMount_ and _willUnmount_ we can reliably track when components (and their subscriptions) come and go. That way we always know exactly what our visitor is looking at. On a server, though, it’s just timeouts, refcounting, periodic cleaning and careful coding. No rocket science here."
+
+Please also watch [Turning the database inside out](https://www.youtube.com/watch?v=fU9hR3kiOK0)
+
+## Overview and assumptions
+The general idea of this architecture, is to base it on transaction logs and materialized views all the way down... We want to leverage the core architecture of DataScript and Datomic, on client and server and the fact that they have the same data and query model.
+
+### Access control (filters)
+On the server we will assume that each client queries a coarse grained materialized view of 
+the DB, which only exposes data that the client has access rights to. The pipeline feeding data to the client (socekt stream) can have additional data/security filters for more fine grained control.
+
+##### Fine grained filters
+The next level of filters would be what data needs to be available for the components currently mounted in the DOM. 
+
+### ReversibleQL
+Tonsky mentions the need for a Reversible QL. It should be able to query for data on the server and push changes to the client like changesets in Meteor.js or RethinkDB.
+
+However, since we have a transaction log, all we really need to push to the clients are new transactions commited on the server. No need for a ReversibleQL?
+
+### Component queries
+We need to send declarative Component Query Params (CQP) for each component currently mounted in the UI. These Query params must encapsulate the component type and data sufficient to understand what data to query in order to feed the component correctly in its current state.
+
+A Query Template can be registered and fetched by component type and then filled in with this data in order to dynamically generate the appropriate query. The template can be a function or generated from a special template language (compiled to a template function)
+
+The infrastructure for component queries could likely be reused on client and server.
+
+```cljs
+;; memoize/cache query 
+;; only update if params change! 
+;; perhaps using params subscriber!
+(defn query-template [component params]
+    ;; fetch template by component type from params
+    (let [
+      type (:type component)
+      template (get-template type)
+      query (build-query template params)]
+    )
+    
+(defn build-query [template params]
+    ;; a template consist of a builder and a blueprint
+    (let [:keys [builder blueprint] template]
+        ;; builder could use use spectre to insert query params into query blueprint
+         (builder blueprint params)))
+    )
+```
+
+### Managing client component subscriptions
+
+We need to leverage the React lifecycle method such as `componentDidMount` and `componentWillUnmount` to register/unregister the component from syncing.
+
+For each active/mounted component we need to send the following info type of Components (such as TodoItem and unique identifier of Component (such as: for user @kmandrup, list: 1)
+This should give both client and server enough knowledge to figure out exactly how to fetch/query the data needed for that component instance
+
+Note: Some of this infrastructure is apparently now supported by @posh??
+
+```
+(defn queryParams
+  [...]
+    (let [
+      ;; query params: page, itemsPerPage
+      page (:page subscribe [:todo-list id])]
+      {:page page, itemsPerPage: itemsPerPage})))
+
+;; memoize??
+(defn componentStats []
+    {
+      :type componentType
+      :queryParams queryParams
+    }))
+
+(defn componentDidMount
+  []
+    (notify-mount componentStats))
+
+(defn componentWillUnmount
+  []
+    (notify-unmount componentStats)
+
+;; only notify of component update if different instanceData
+(defn componentWillUpdate
+  []
+    (= if (diff instanceData))
+      (notify-update componentStats)
+```
+
+## Cleaning up server subscriptions:
+Can be achieved by communicating component Query data needs from client
+If server doesn't receive any message from client within some timeout window, 
+such as 60 secs, we could/should clean up subscriber state for that client
+
+Each mount/unmount or change must publish on a channel which are merged, as
+these typically happen in a cascade (tree structure of components). 
+The server must then keep track of which clients have which components currently mounted and how to (roughly) filter the data to fit their needs, in order not to send way more data than is required for that page!
+
+Fine grained control can also be achieved by sending transient state in the form of query params (meta data), such as paging index etc.
+For components that have multiple instances on the page, each must have a unique id, for 
+which we can maintain such transient data.
+
+The function `send-ui-graph` will send the current full UI graph, of component types with ids for server to figure out how to best serve data for those needs...
+
+```cljs
+## Client
+Listens to new Component mounts/unmounts and query param updates. Requests new component-graph state each time a change is triggered.
+
+```cljs
+;; rename to component graph
+(defn assemble-component-graph []
+  ;; listen to mount
+  ;; listen to unmount
+  ;; merge into component-graph
+  (send-ui-graph-to-server component-graph)  
+  )
+```
+
+Alternatively we only send the difference from last component-graph state, to save on communication overhead (ie. bandwidth).
+
+```cljs
+(defn send-component-graph-to-server [component-graph]
+  ;; send graph data on socket
+  )
+
+;; do we really need to use a full component graph with data?
+;; maybe it makes sense for the first request, "new page" or after we have been offline?
+(defn receive-component-graph-from-server(component-graph)  
+```
+
+```cljs
+;; server
+(defn receive-ui-graph-from-client [socket-id component-graph]
+  ;; split into component parts and async handle each via query 
+  (let [populated-component-graph (populate-graph component-graph)]
+      ;; send updated ui/state graph back to client!!
+      ;; is it bester to send entire graph or sub-graphs?
+      (send-component-graph-to-client socket-id populated-component-graph)
+  )
+
+  ;; perform queries async (perhaps first assemble queries?)
+  ;; insert query results in ui/state graph 
+ (defn populate-graph [component-graph]
+   ;; ... divide and conquer! async map/reduce
+   ;; https://clojuredocs.org/clojure.core.async/reduce
+   ;; or maybe: https://gist.github.com/daveray/8662410 ??
+     (->>
+         (map (fn [component]
+                (async/thread 
+                   (do-component-query component)))) ; creates a thread per call
+         (async/merge)                   ; merges the channels returned into 1
+         (async/reduce merge {})         ; reduces items in chan with merge
+         (async/<!!))
+   )
+
+(defn do-component-query [component]
+  ;; find via Registry (see below)
+  (let [query (find-query-handler component)]
+    (query component))
+```
+
+Now we need a "clever way" to re-assemble state retrieved for each component, 
+using some convention. Similar to Om.next, GraphQL etc.
+
+On the server we need a registry of queries per component type. Possibly we can reuse 
+queries from client (as per posh). Requires that queries are maintained in a separate 
+namespace in one file (conventions!)
+
+```cljs
+(register-component-queries {
+  :TodoList todoListQuery ;; username, id, page, itemsPerPage
+  :TodoItem todoQuery ;; label, status
+})
+```
+
+## Transaction log synchronization
+
+```cljs
+;; filters transaction log, multiple filters can be composed
+;; filter-log(log: SyncLog) -> SyncLog
+
+{transact: log, commit: log, cancel: log}
+```
+
+Each log is a simple list of `SyncLog`
+Each socket groups together transactions by `socket-id` key `{user-123: [log]}`
+send back sync response to client: `{socket-id: id, commit-log: log, cancel-log: log}`
+
+First filters log. Then asynchronously:
+- send transations to Datomic that are approved to be committed
+- notifying clients of non-committed transactions (for info or intervention/playback)
+
+Note that the filters can be composed from a mix of standard and custom strategies, such as LWW (Last Write Wins) etc. Compare Entity/Attribute conflicts by looking at each transaction in the log.
+
+Note also that we need similar merge stategies on the client, since a client can be offline for a while (between tube stations!) and concurrently update own transaction history to be merged with incoming updates from server!
+
+```cljs
+(defn handle-transactions [transact-log]
+  ;; `filter` is a composed filter function using `filter-log` internally
+  ;; (ie. a pipeline)
+
+  ;; `filtered` is a SyncLog (see above)
+
+  (let [filtered (filter log)]
+    (go
+      (do-commit (:commit filtered)) ;; async
+      (do-cancel (:cancel filtered)) ;; async
+    )))
+
+;; group transactions by `socket-id`
+;; send each cancelled log subset to socket for that client
+(defn do-cancel [log])
+  (->
+    (group-by :socket-id log)
+    (send-cancelled-to-client))
+
+;; commit each transaction to transaction log
+(defn do-commit [log-item & rest])
+    (commit-transaction log-item)
+    (recur rest))
+
+;; receives a list of cancelled transactions grouped by socket-id
+;; should async send each such group to socket
+(defn send-cancelled-to-client [client-log]
+  ;; ... use core.async to split and handle each list item
+  )
+```
