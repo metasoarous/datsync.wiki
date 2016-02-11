@@ -38,6 +38,8 @@ However in most real world scenarios, we don't want to do this:
 
 However in some cases pushing transactions makes good sense, especially if we can filter/transform outgoing transactions given some constraints (such as specific Entity model or remove password of user etc.) or alternatively filter on the client given current view scope or other parameters.
 
+Depending on application needs we might want to batch load the full DB, then sync deltas, or only part of the DB and smaller deltas or only deltas related to active components or screen etc. We might also need to integrate with offline state (or not), so our architecture must be flexible and composable and not constraining/limiting.
+
 The following are some examples of common DataScript/React FRP architectures
 
 [acha-acha](http://tonsky.me/blog/acha-acha/)
