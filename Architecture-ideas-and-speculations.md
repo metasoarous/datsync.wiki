@@ -2,28 +2,39 @@
 
 The following is based on the excellent post by Tonsky [the web after tomorrow](http://tonsky.me/blog/the-web-after-tomorrow/)
 
-> What we need here is probably a new query language, something like reversible SQL. We need our hypothetical ReversibleQL to run efficiently in both directions. To get these properties, ReversibleQL would probably have to be much simpler and more limiting than SQL. Or it might be two different languages. I don’t know."
-
-> The second catch is that filters and subscriptions change over time. This is not a performance problem (usually), but more of an organizational one. How do you track subscriptions? How to detect dead ones and how to collect garbage? On a client we can benefit from a insufficiently praised React feature: *component lifecycles*." 
+> The second catch is that filters and subscriptions change over time. This is not a performance problem (usually), but more of an organisational one. How do you track subscriptions? How to detect dead ones and how to collect garbage? On a client we can benefit from a insufficiently praised React feature: *component lifecycles*." 
 
 > By listening for _didMount_ and _willUnmount_ we can reliably track when components (and their subscriptions) come and go. That way we always know exactly what our visitor is looking at. On a server, though, it’s just timeouts, refcounting, periodic cleaning and careful coding. No rocket science here."
 
-Please also watch [Turning the database inside out](https://www.youtube.com/watch?v=fU9hR3kiOK0)
+Notes:
+
+- [Turning the database inside out](https://www.youtube.com/watch?v=fU9hR3kiOK0)
+- [CRDT](https://www.youtube.com/results?search_query=crdt)
+- [Distributed, Eventually Consistent Computations](https://www.youtube.com/watch?v=lsKaNDj4TrE)
+- [SyncFree](https://syncfree.lip6.fr/)
+- [Unifying Tables and Streams with Kafka and Transaction logs](https://www.youtube.com/watch?v=9RMOc0SwRro)
+
+*OR-Set* is a CRDT. Concurrent adds commute since each one is unique. Concurrent removes commute because any common pairs have the same effect, and any disjoint pairs have independent effects. Concurrent add(e) and remove(f) also commute: if e != f they are independent, and if e = f the remove has no effect. We leave the corresponding state-based specification as an exercise for the reader. 
 
 ## Overview and assumptions
 The general idea of this architecture, is to base it on transaction logs and materialized views all the way down... We want to leverage the core architecture of DataScript and Datomic, on client and server and the fact that they have the same data and query model.
 
 ### Access control (filters)
-On the server we will assume that each client queries a coarse grained materialized view of 
-the DB, which only exposes data that the client has access rights to. The pipeline feeding data to the client (socekt stream) can have additional data/security filters for more fine grained control.
+On the server we will assume that each client queries a coarse grained materialised view of 
+the DB, which only exposes data that the client has access rights to. The pipeline feeding data to the client (socket stream) can have additional data/security filters for more fine grained control.
 
 ##### Fine grained filters
-The next level of filters would be what data needs to be available for the components currently mounted in the DOM. 
+The next level of filters would be what data needs to be available for the components currently mounted in the DOM. This  
 
 ### ReversibleQL
 Tonsky mentions the need for a Reversible QL. It should be able to query for data on the server and push changes to the client like changesets in Meteor.js or RethinkDB.
 
-However, since we have a transaction log, all we really need to push to the clients are new transactions commited on the server. No need for a ReversibleQL?
+Since we have a transaction log, we could push new transactions committed on the server to all clients. 
+However in most real world scenarios, we don't really want to do this: 
+
+- Client doesn't need to have access to all the data, only a relevant subset
+- Security/Access control - what should the user be allowed to see
+- Only push data relevant to current view (ie active components)
 
 ### Component queries
 We need to send declarative Component Query Params (CQP) for each component currently mounted in the UI. These Query params must encapsulate the component type and data sufficient to understand what data to query in order to feed the component correctly in its current state.
@@ -54,12 +65,13 @@ The infrastructure for component queries could likely be reused on client and se
 
 ### Managing client component subscriptions
 
-We need to leverage the React lifecycle method such as `componentDidMount` and `componentWillUnmount` to register/unregister the component from syncing.
+We need to leverage the React lifecycle method such as `componentDidMount` and `componentWillUnmount` (or equivalent Clojure DSL mechanism) to register/unregister the component from auto-sync.
 
-For each active/mounted component we need to send the following info type of Components (such as TodoItem and unique identifier of Component (such as: for user @kmandrup, list: 1)
+For each active/mounted component we need to send the following info type of Components (such as TodoItem and unique identifier of Component (such as: `:user @kmandrup, :list 1`)
+
 This should give both client and server enough knowledge to figure out exactly how to fetch/query the data needed for that component instance
 
-Note: Some of this infrastructure is apparently now supported by @posh??
+Note: Some of this infrastructure is apparently now supported by Posh?
 
 ```
 (defn queryParams
@@ -94,13 +106,16 @@ Note: Some of this infrastructure is apparently now supported by @posh??
 ## Cleaning up server subscriptions:
 Can be achieved by communicating component Query data needs from client
 If server doesn't receive any message from client within some timeout window, 
-such as 60 secs, we could/should clean up subscriber state for that client
+such as 60 secs, we could/should (perhaps?) clean up subscriber state for that client.
+
+It is interesting whether the server should keep a cache of most relevant component (materialized) views to use for most clients, to be updated periodically or on specific transaction triggers so that each incoming request won't have to require a new server query which would quickly downgrade performance for large scale environments.
 
 Each mount/unmount or change must publish on a channel which are merged, as
 these typically happen in a cascade (tree structure of components). 
 The server must then keep track of which clients have which components currently mounted and how to (roughly) filter the data to fit their needs, in order not to send way more data than is required for that page!
 
 Fine grained control can also be achieved by sending transient state in the form of query params (meta data), such as paging index etc.
+
 For components that have multiple instances on the page, each must have a unique id, for 
 which we can maintain such transient data.
 
