@@ -218,9 +218,7 @@ Server: [A [Z [d y] C]]
 Client: [A [B [x a] C]]
 
 Compare A, A, A: A : [A]
-Compare B, Z, B -> Z : [A [Z]]
-Compare x, d, x -> d : [A [Z [d]]]
-Compare y, y, a -> a : [A [Z [d a]]]
+Compare B, Z, B -> Z : [A [Z [x y]] ;; will overwrite change B.a from client
 Compare C, C, C -> d : [A [Z [d] a] C]
 
 Result: [A [Z [d] a] C]
