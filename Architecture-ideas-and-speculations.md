@@ -30,11 +30,27 @@ The next level of filters would be what data needs to be available for the compo
 Tonsky mentions the need for a Reversible QL. It should be able to query for data on the server and push changes to the client like changesets in Meteor.js or RethinkDB.
 
 Since we have a transaction log, we could push new transactions committed on the server to all clients. 
-However in most real world scenarios, we don't really want to do this: 
+However in most real world scenarios, we don't want to do this: 
 
 - Client doesn't need to have access to all the data, only a relevant subset
-- Security/Access control - what should the user be allowed to see
+- Security/Access control - what the user should be allowed to see
 - Only push data relevant to current view (ie active components)
+
+However in some cases pushing transactions makes good sense, especially if we can filter/transform outgoing transactions given some constraints (such as specific Entity model or remove password of user etc.) or alternatively filter on the client given current view scope or other parameters.
+
+The following are some examples of common DataScript/React FRP architectures
+
+[acha-acha](http://tonsky.me/blog/acha-acha/)
+
+Full database 14k facts transferred to client on initial load, then deltas via web sockets
+
+[Cat chat](http://tonsky.me/blog/datascript-chat/) 
+
+server sync + react architecture
+
+[menu playground](https://github.com/tonsky/datascript-menu)
+
+Uses query subscribers to update components reactively on data change
 
 ### Component queries
 We need to send declarative Component Query Params (CQP) for each component currently mounted in the UI. These Query params must encapsulate the component type and data sufficient to understand what data to query in order to feed the component correctly in its current state.
