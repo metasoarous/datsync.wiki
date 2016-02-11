@@ -164,7 +164,51 @@ Alternatively we only send the difference from last component-graph state, to sa
 ```
 
 Now we need a "clever way" to re-assemble state retrieved for each component, 
-using some convention. Similar to Om.next, GraphQL etc.
+using some convention. Similar to Om.next, GraphQL etc. 
+
+The best approach might be to use 3-way merge of node graphs.
+When we send the component-state query to the server, we send a logical time stamp (transaction version id). When we receive node graph data back, we can compare current client component state with server state and base state (from before we issued query, async snapshot cache entry). From these 3 graphs we can do a 3-way merge to set the client state, merging changes on both server (master) and client (local).
+
+### 3-way merge of graph structures
+
+We can perform a 3-way merge efficiently `O(n log(n))`
+
+```
+Note: On any merge conflict, ask client to resolve (5 secs). Server changes wins on timeout or declined resolve.
+
+Example: no conflicts
+-----------------------------------
+Base:   [A [B [x y] C]]
+Server: [A [Z [d y] C]]
+Client: [A [B [x a] C]]
+
+Compare A, A, A: A : [A]
+Compare B, Z, B -> Z : [A [Z]]
+Compare x, d, x -> d : [A [Z [d]]]
+Compare y, y, a -> a : [A [Z [d a]]]
+Compare C, C, C -> d : [A [Z [d] a] C]
+
+Result: [A [Z [d] a] C]
+---
+
+Example: Mixed changes (conflicts)
+-----------------------------------
+Base:   [A [B [x y] C]]
+Server: [A [Z [-x y] C]]
+Client: [A [-B D]]
+
+Compare A, A, A: A : [A]
+Compare B, Z, -B  -> Z  : [A [Z]] *1*
+Compare x, -x     -> -x : [A [Z []]]
+Compare y, y      -> a  : [A [Z [y]]]
+Compare y, y      -> a  : [A [Z [y]]]
+Compare C, C, D   -> D  : [A [Z [y]] D]
+
+*1* : App may request user to resolve conflict: delete (own) or update (server)?) 
+Server/add wins by default if not resolved by user.  
+
+Result: [A [Z [y]] D]
+```
 
 On the server we need a registry of queries per component type. Possibly we can reuse 
 queries from client (as per posh). Requires that queries are maintained in a separate 
