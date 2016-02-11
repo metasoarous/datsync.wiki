@@ -173,6 +173,8 @@ When we send the component-state query to the server, we send a logical time sta
 
 We can perform a 3-way merge efficiently `O(n log(n))`
 
+For most real life scenarios, we expect 2-4 levels of nesting with no more than 10-50 data items for each merge, so it should be super fast! Most of the UI is static structure and styling, with only a few data items :)
+
 ```
 Note: On any merge conflict, ask client to resolve (5 secs). Server changes wins on timeout or declined resolve.
 
