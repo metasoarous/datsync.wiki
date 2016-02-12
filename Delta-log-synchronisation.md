@@ -22,6 +22,8 @@ Graphs can be built from sets.
 
 CRDTs are monotonic data structures, meaning that data is never immediately deleted. Hence CRDTs operate with concepts such as tombstones for resolution. We can use these tombstones to notify clients that their deletes have been discarded (ie. overruled).
 
-The best solution is likely to use some sort of combination of: OR, 2P and LWW, possibly with a logical (Lamport) timestamp. Experimentation and gradual improvement is needed here...
+The best solution is likely to use some sort of combination of: OR, 2P and LWW sets, possibly with a logical (Lamport) timestamp. Experimentation and gradual improvement is needed here...
 
-The CRDT resolution can be used both on the server and client, however on the client, the server transactions should take precedence as it is the "single source of truth".
+The nice thing about the Datalog data model is that everything is an identity, including attributes, so that it is easy to compare if entity operations conflicts, such as adding to or removing an entity which is a tombstone.
+
+The CRDT resolution can be used both on the server and client, however on the client, the server transactions should take precedence, since the server is "the single source of truth".
