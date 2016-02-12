@@ -13,6 +13,8 @@ We will explore various approaches to achieve these requirements. Note that batc
 
 A batch sync is initiated by the client in order to get the full state needed for a scope view. This is needed on initial rendering of main data pages and on each top level view/scope change. Delta sync can then work on more granular view changes or when the view is static.
 
+Batch sync has the objective try to get all relevant facts since the last time the client was connected to the server. For this reason we can use the "time machine" features of Datomic, and simply transfer facts since the last time the client was synched. This timestamp can be saved on the client in `localStorage` f.ex. 
+
 ### Component queries
 We need to send declarative Component Query Params (CQP) for each component currently mounted in the UI. These Query params must encapsulate the component type and data sufficient to understand what data to query in order to feed the component correctly in its current state.
 
