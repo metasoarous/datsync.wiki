@@ -13,3 +13,5 @@ Each application has a limitation to have 20% of the available TEMPORARY storage
 [Note: since each app can only use up to 20% of the pool, this won’t happen very frequently unless the user has more than 5 active offline apps.]
 - If app tries to make a modification which will result in exceeding TEMPORARY storage quota (20% of pool), an error will be thrown.
 - Each application can query how much data is stored or how much more space is available for the app by calling `queryUsageAndQuota()` method of Quota API.
+
+More info [here](http://www.html5rocks.com/en/tutorials/offline/quota-research/)
