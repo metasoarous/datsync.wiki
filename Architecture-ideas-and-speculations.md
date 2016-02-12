@@ -32,9 +32,8 @@ Tonsky mentions the need for a Reversible QL. It should be able to query for dat
 Since we have a transaction log, we could push new transactions committed on the server to all clients. 
 However in most real world scenarios, we don't want to do this: 
 
-- Client doesn't need to have access to all the data, only a relevant subset
-- Security/Access control - what the user should be allowed to see
-- Only push data relevant to current view (ie active components)
+- Clients don't need (or allowed) access to all the data, only a subset
+- Each client only needs data relevant to current app view state (ie scope in form of active components)
 
 However in some cases pushing transactions makes good sense, especially if we can filter/transform outgoing transactions given some constraints (such as specific Entity model or remove password of user etc.) or alternatively filter on the client given current view scope or other parameters.
 
@@ -54,3 +53,20 @@ server sync + react architecture
 
 Uses query subscribers to update components reactively on data change
 
+### Peers and master
+
+It turns out that our requirements replicate the Datomic distributed architecture:
+
+http://docs.datomic.com/architecture.html
+
+Peers read facts from the Storage Service. The facts the Storage Service returns never change, so Peers do extensive caching. 
+
+*Each Peer's cache represents a partial copy of all the facts in the database*. 
+
+*The Peer cache implements a least-recently used policy for discarding data, making it possible to work with databases that won't fit entirely in memory.* 
+
+Once a Peer's working set is cached, there is little or no network traffic for reads.
+
+Peers write new facts by asking the Transactor to add them to the Storage Service. The Transactor processes these requests using ACID transactions, ensuring they succeed or fail atomically and do not interfere with one another. 
+
+*The Transactor notifies all Peers about new facts so that they can add them to their caches.*
