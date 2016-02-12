@@ -16,7 +16,10 @@ Notes:
 
 *OR-Set* is a CRDT. Concurrent adds commute since each one is unique. Concurrent removes commute because any common pairs have the same effect, and any disjoint pairs have independent effects. Concurrent add(e) and remove(f) also commute: if e != f they are independent, and if e = f the remove has no effect. We leave the corresponding state-based specification as an exercise for the reader. 
 
-2P Set (Two phase set), Can't add an already deleted element (Tombstone set). Has a tombstone that maintains deleted elements. 
+*2P Set* (Two phase set), Can't add an already deleted element (Tombstone set). Has a tombstone that maintains deleted elements. 
+
+LWW element set, adds a (logical) Timestamp to each set. Last one wins.
+Graphs can be built from sets.
 
 CRDTs are monotonic data structures, meaning that data is never immediately deleted. Hence CRDTs operate with concepts such as tombstones for resolution. We can use these tombstones to notify clients that their deletes have been discarded (ie. overruled).
 
