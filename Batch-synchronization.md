@@ -15,6 +15,14 @@ A batch sync is initiated by the client in order to get the full state needed fo
 
 Batch sync has the objective try to get all relevant facts since the last time the client was connected to the server. For this reason we can use the "time machine" features of Datomic, and simply transfer facts since the last time the client was synched. This timestamp can be saved on the client in `localStorage` f.ex. 
 
+In the Datascript sample app [acha-acha](http://tonsky.me/blog/acha-acha/), the complete transaction history of of ~14k facts are copied to each client in ~150ms. We could use this simple approach (with optional security policy?) for up to 20k facts, then switch to alternative batch strategy beyond that. 
+
+We could alternatively batch transfer per entity model, such as filtering/copying: all Projects, all Todos etc.
+
+Doing this via a WebWorker would also result in less impact on user experience (no GUI thread interference!)
+
+We could even combine this with Server page rendering, using an efficient async progressive rendering for "first render" using something like [Marko](http://www.ebaytechblog.com/2014/12/08/async-fragments-rediscovering-progressive-html-rendering-with-marko/) (by E-bay)
+
 ### Component queries
 We need to send declarative Component Query Params (CQP) for each component currently mounted in the UI. These Query params must encapsulate the component type and data sufficient to understand what data to query in order to feed the component correctly in its current state.
 
