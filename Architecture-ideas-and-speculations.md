@@ -18,7 +18,13 @@ Notes:
 
 CRDTs are monotonic data structures, meaning that data is never immediately deleted. Hence CRDTs operate with concepts such as tombstones for resolution. We can use these tombstones to notify clients that their deletes have been discarded (ie. overruled).
 
-A CRDT is an idempotent, commutative monoid aka a joint Semi Lattice.
+A CRDT is an idempotent, commutative monoid aka a joint Semi Lattice. What does this mean in practice?
+
+- Idempotence: A x A = A
+- Commutative: A x B = B x A
+- Associative: A x (B x A) = (A x B) x C
+
+Where `x` is an operation.
 
 ## Overview and assumptions
 The general idea of this architecture, is to base it on transaction logs and materialized views all the way down... We want to leverage the core architecture of DataScript and Datomic, on client and server and the fact that they have the same data and query model.
