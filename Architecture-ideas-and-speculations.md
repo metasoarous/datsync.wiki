@@ -21,6 +21,8 @@ CRDTs are monotonic data structures, meaning that data is never immediately dele
 ## Overview and assumptions
 The general idea of this architecture, is to base it on transaction logs and materialized views all the way down... We want to leverage the core architecture of DataScript and Datomic, on client and server and the fact that they have the same data and query model.
 
+At the highest level, we see the distributed system as the classical problem of synchronising state between peers, with a master node (server or server cluster) in the middle. However with the obvious limitation, that for large datasets we don't expect to sync all server data to each of the client peers. Client databases have limitations and besides don't need to have access to the entire dataset (also for security reasons, data load/bandwidth etc). So we want partial replication of a master dataset to individual materialized views of the dataset at each client. Note that these materialized client views are dynamic in nature, as the client changes scope of view.
+
 ### Access control (filters)
 On the server we will assume that each client queries a coarse grained materialised view of 
 the DB, which only exposes data that the client has access rights to. The pipeline feeding data to the client (socket stream) can have additional data/security filters for more fine grained control.
