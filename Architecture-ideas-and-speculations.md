@@ -43,6 +43,19 @@ They also need to be part of app state for undo/redo functionality, tracking the
 
 Transient data could either be handled/stored separately, such as in `local-` or `sessionStorage` or stored as part of the full DataScript app state, but ignored by the server. Transient transactions could simply be marked not to be synced with external nodes.
 
+
+Transient data in [Cat chat](http://tonsky.me/blog/datascript-chat/)
+
+```cljs
+(server/call server/whoami []
+  (fn [user]
+    (d/transact! conn [(assoc user
+                         :user/me    true
+                         :user/state :loaded)])))
+```
+
+Notice how user object gets augmented. Persistent attributes like :user/name or :room/title come directly from server DB. But some stuff only makes sense on a client: who current user is, which room is selected — session-dependent stuff. We store these transient attributes in the same DataScript database, exactly at the same entities. They will come in handy when queries kick in.
+
 ### Sync strategies
 
 Since we have a transaction log, we could push new transactions committed on the server to all clients. 
