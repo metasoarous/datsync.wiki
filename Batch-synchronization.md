@@ -15,11 +15,13 @@ A batch sync is initiated by the client in order to get the full state needed fo
 
 Batch sync has the objective try to get all relevant facts since the last time the client was connected to the server. For this reason we can use the "time machine" features of Datomic, and simply transfer facts since the last time the client was synched. This timestamp can be saved on the client in `localStorage` f.ex. 
 
+For a database that has millions of facts (perhaps having transaction data for several months or years) it is not generally practical or feasible to replicate the full DB to the server. We can't simply do a snapshot since a given time, since even the first transaction may still be relevant (not retracted). In theory we could compact the transaction log, to only keep the latest assertion of each entity, but the log might still be way too large to replicate in full.
+
 In the Datascript sample app [acha-acha](http://tonsky.me/blog/acha-acha/), the complete transaction history of of ~14k facts are copied to each client in ~150ms. We could use this simple approach (with optional security policy?) for up to 20k facts, then switch to alternative batch strategy beyond that. 
 
 We could alternatively batch transfer per entity model, such as filtering/copying: all Projects, all Todos etc.
 
-Doing this via a WebWorker would also result in less impact on user experience (no GUI thread interference!)
+Doing this batch sync via a WebWorker would result in a much better user experience (no GUI thread interference!)
 
 We could even combine this with Server page rendering, using an efficient async progressive rendering for "first render" using something like [Marko](http://www.ebaytechblog.com/2014/12/08/async-fragments-rediscovering-progressive-html-rendering-with-marko/) (by E-bay)
 
