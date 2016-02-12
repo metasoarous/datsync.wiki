@@ -1,0 +1,1 @@
+We will here explore how we can achieve Offline first support, how the client may operate in Offline mode, f.ex using local storage (such as IndexDB) and later batch sync with server.
