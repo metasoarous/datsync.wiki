@@ -1,6 +1,6 @@
 ## Client/Server real-time data sync for FRP apps
 
-The following is based on the excellent post by Tonsky [the web after tomorrow](http://tonsky.me/blog/the-web-after-tomorrow/)
+The following is based on the excellent post by [Tonsky](tonsky.me) [The Web after tomorrow](http://tonsky.me/blog/the-web-after-tomorrow/)
 
 > The second catch is that filters and subscriptions change over time. This is not a performance problem (usually), but more of an organisational one. How do you track subscriptions? How to detect dead ones and how to collect garbage? On a client we can benefit from a insufficiently praised React feature: *component life cycles*." 
 
@@ -17,7 +17,9 @@ Notes:
 ## Overview and assumptions
 The general idea of this architecture, is to base it on transaction logs and materialized views all the way down... We want to leverage the core architecture of DataScript and Datomic, on client and server and the fact that they have the same data and query model.
 
-At the highest level, we see the distributed system as the classical problem of synchronising state between peers, with a master node (server or server cluster) in the middle. However with the obvious limitation, that for large datasets we don't expect to sync all server data to each of the client peers. Client databases have limitations and besides don't need to have access to the entire dataset (also for security reasons, data load/bandwidth etc). 
+At the highest level, we see the distributed system as the classical problem of synchronising state between peers, with a master node (server or server cluster) in the middle. However with the obvious limitation, that for large datasets we don't expect to sync all server data to each of the client peers. 
+
+Client databases have limitations and besides don't need to have access to the entire dataset (also for security reasons, data load/bandwidth etc). 
 
 We want partial replication of a master dataset to individual materialized views of the dataset at each client. These materialized client views are dynamic in nature, as the client changes scope of view.
 
@@ -69,9 +71,9 @@ Uses query subscribers to update components reactively on data change
 
 ### Peers and master
 
-It turns out that our requirements replicate the Datomic distributed architecture:
+It turns out that our requirements are very similar to the [Datomic distributed architecture](http://docs.datomic.com/architecture.html). Turtles all the way down...
 
-http://docs.datomic.com/architecture.html
+Here an extract:
 
 Peers read facts from the Storage Service. The facts the Storage Service returns never change, so Peers do extensive caching. 
 
@@ -84,3 +86,10 @@ Once a Peer's working set is cached, there is little or no network traffic for r
 Peers write new facts by asking the Transactor to add them to the Storage Service. The Transactor processes these requests using ACID transactions, ensuring they succeed or fail atomically and do not interfere with one another. 
 
 *The Transactor notifies all Peers about new facts so that they can add them to their caches.*
+
+### Client GC
+
+How do we efficiently implement "Garbage collection" on the client? 
+Can we mimic the *least-recently used* policy for discarding data used by Datomic on the server?
+
+Since we can track the application going through various view states, we can also track which facts are being displayed. We could then keep an index to those facts and track which are the least recently used and can be deleted from the client cache (ie DataScript DB).
