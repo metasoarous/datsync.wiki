@@ -2,6 +2,8 @@ We will here explore how we can achieve Offline first support, how the client ma
 
 We can use [dexie](http://dexie.org/) as a wrapper for [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
 
+Modern web apps can use Service Worker to act more like a native app, in time even using a manifest file to install the app as an app on the device. In addition, a Service Worker can cached the app and allow it to run offline, and thus gain access to cached data from the Offline store and syncing when online.
+
 Interestingly, the Datomic architecture has storage as a service and only uses K/V capability of any underlying database. The rest is handled by external indexes!
 
 The limits on how much data can be stored locally is dependent on Quotas which can be managed via the [Quota API](https://developers.google.com/web/updates/2011/11/Quota-Management-API-Fast-Facts)
