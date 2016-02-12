@@ -226,3 +226,18 @@ namespace in one file (conventions!)
   :TodoItem todoQuery ;; label, status
 })
 ```
+
+From this [tutorial](http://docs.datomic.com/tutorial.html) we know that we can add a full map (merged tree) to the DB, which will then be executed as a set of add operations.
+
+... Each map a transaction contains is equivalent to a set of one or more add operations. The map must include a :db/id key identifying the entity data is being added to. It may include any number of attribute, value pairs.
+
+```cljs
+{ :db/id entity-id
+  attribute value
+  attribute value
+  ... }
+```
+
+Internally, the map structure gets transformed to the list structure. Each attribute, value pair becomes a `:db/add` list using the entity-id value associated with the `:db/id` key.
+
+The map structure is supported as a convenience when adding data. As a further convenience, the attribute keys in the map may be either keywords or strings.
