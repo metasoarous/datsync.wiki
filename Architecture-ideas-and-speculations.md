@@ -204,6 +204,8 @@ using some convention. Similar to Om.next, GraphQL etc.
 The best approach might be to use 3-way merge of node graphs.
 When we send the component-state query to the server, we send a logical time stamp (transaction version id). When we receive node graph data back, we can compare current client component state with server state and base state (from before we issued query, async snapshot cache entry). From these 3 graphs we can do a 3-way merge to set the client state, merging changes on both server (master) and client (local).
 
+Note that this query approach should not be used as the main sync approach in most cases. It is likely most appropriate when doing top level scope change, such as top menu in app or going switch between user/admin mode etc. or when the app is bootstrapped. In any case, the client might already have data even on app bootstrap (such as preloaded from IndexDB store) in which case we need a merge (scope overlap).
+
 ### 3-way merge of graph structures
 
 We can perform a 3-way merge efficiently `O(n log(n))`
