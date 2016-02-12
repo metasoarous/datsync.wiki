@@ -33,13 +33,17 @@ The general idea here is that if we track transaction data and history on client
 Garbage collection could be built around this metadata, such that history is only retained for transactions which have been transacted on the server.
 
 Keeping transaction metadata as datoms is actually not particularly challenging (it just requires using a customized version of the `d/transact!` function (for this reason, it would be nice if DataScript had some kind of `DBRef` protocol...)).
+
 Keeping the history may be a bit more difficult, since DataScript prevents saving history by defining eq and hash on datoms such that the tx id and the added bool are ignored.
+
 It's not clear whether defining our own Datom type which did not have these properties would solve this problem, or whether there would be other work involved.
 
 One possible solution is that the top node in our client app's reactive atom tree is not the DataScript db, but a log of every message that has been sent or received (somewhat along the lines of the re-frame idea).
-The DataScript db can actually be written as a reactively materialized view of that log!
-The main problem with this approach is that the logic  ofgarbage collecting the log is rather open ended.
 
+The DataScript db can actually be written as a reactively materialized view of that log!
+The main problem with this approach is that the logic of garbage collecting the log is rather open ended.
+
+An alternative approach to tracking said metadata, would be to do it externally to the DataScript DB, such as in LocalStorage in the form of an index or even a simply value with the transaction id of the last server committed transaction. In a normal DB, the index is also stored and maintained separate to the data since it provides a lot of benefits and ensures a clear separation.
 
 ### Conflict resolution
 
