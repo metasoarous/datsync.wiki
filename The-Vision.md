@@ -50,9 +50,9 @@ We just make things more direct by making the log queryable with Datalog.
 And we can still trigger things reactively based on queries with posh (link pending XXX; look it up, it's so
 good), giving us the best of both worlds.
 
-## The database of tomorrow (or whatever it's called XXX)
+## The Web After Tomorrow
 
-Tonsky's talk... find link.
+http://tonsky.me/blog/the-web-after-tomorrow/
 
 ## Is this the thing?
 
