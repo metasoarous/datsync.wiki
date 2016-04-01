@@ -47,8 +47,7 @@ So why mess with cursors and lenses into ad hoc databases (which is error prone 
 we can  ...
 Re-frame gets around cursors and lenses with an event log and reactions.
 We just make things more direct by making the log queryable with Datalog.
-And we can still trigger things reactively based on queries with posh (link pending XXX; look it up, it's so
-good), giving us the best of both worlds.
+And we can still trigger things reactively based on queries with [posh](https://github.com/mpdairy/posh) (look it up, it's so good), giving us the best of both worlds.
 
 ## The Web After Tomorrow
 
@@ -62,4 +61,3 @@ Maybe.
 I know other smart people have thought about this problem.
 I think I just happened to be able to build out the basic building blocks in such a way that we have something
 to work from, in dialogue, idea and implementation.
-
