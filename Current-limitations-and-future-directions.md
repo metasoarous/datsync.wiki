@@ -93,7 +93,7 @@ There might be other data though -- like collections of some sort relevant to th
 
 ### Query scopes
 
-Ideally, this scope definition would just be composed of Dat(sScript|omic) query or pull expressions, much like you find in `om-next` (but potentially more flexible).
+Ideally, this scope definition would just be composed of Dat(aScript|omic) query or pull expressions, much like you find in `om-next` (but potentially more flexible).
 Maybe even for this there would have to be some gating of updates for situations where perfect real time
 could be sacrificed for scalability.
 
