@@ -1,7 +1,4 @@
 
-This is really just a peice of the vision.
-But I'll put it here until there's another place for the vision as a whole.
-
 ## Re-frame and Derived Data All The Way Down
 
 Stop right now and go do two things:
@@ -31,33 +28,41 @@ Then we like systems that look like this "all the way down"
 
 In this paradigm of FRP that has emerged here (and elsewhere actually), there is the recurring theme of
 looking at a centralized state store on the client as a database.
-This way, everything in the UI is transactional, which is good.
+This way, everything in the UI is transactional, helping us reason about the system.
 
 However, when we do this we sort of wave our hands and say "think of the atom as a db!"
 But an atom is sort of an ad-hoc db.
 It has (limited but sufficient) transaction semantics, but doesn't care about the data inside.
-If we have complex data, being able to draw relations between the data becomes hugely advantageous.
-And this has to do with the structure of the data we put inside.
+In general, the data itself is just some typical Clojure data structure, like a tree of maps and vectors.
+While this is typically fine for starters, for anything but the most trivial of apps, we almost invariably end up need to deal with relationships between data in different parts of our data structure.
+In other words, we end up wanting something a little more than an _ad-hoc_ database.
 
-But DataScript is an actual database.
-The structure of the (DataScript) database value we put in a DataScript `conn` object (which is really just a
-gussied (read: listener-metadata-laden) up atom) has the semantics we'd want from thinking relationally about
-a database of datoms.
-So why mess with cursors and lenses into ad hoc databases (which is error prone and performance troubled) when
-we can  ...
-Re-frame gets around cursors and lenses with an event log and reactions.
-We just make things more direct by making the log queryable with Datalog.
-And we can still trigger things reactively based on queries with [posh](https://github.com/mpdairy/posh) (look it up, it's so good), giving us the best of both worlds.
+DataScript commendably fills the gap.
+It offers us a data structure with relational semantics, modeled closely after Datomic's entity/datom model (which is itself based on [RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework)), complete with datalog and pull queries.
+DataScript's `conn` is really just an atom with some fancy metadata that lets us add transaction listeners.
+
+While Re-frame gets around the mess of cursors and lenses with an event log and reactions, DataScript more directly gives us a queryable log of datoms (facts in time about entities).
+For the reactivity that Re-frame/Reagent's materialized-view/subscriptions/reactions give us, we look to [Posh](https://github.com/mpdairy/posh).
+There's still some work to do here in more efficiently maintaining these materialized views, but Posh throws us a bone by making sure that these queries aren't re-executed unless some new transacted datoms appear to match the query and parameters.
+Incremental view maintenance (in database speak) will make it possible to much more efficiently compute the new result given the former result.
 
 ## The Web After Tomorrow
 
-http://tonsky.me/blog/the-web-after-tomorrow/
+The only question that stands then is: How do we handle traditional server data flow?
+For instance, if we want to save and retrieve data from a central server database, how should we fit that into our flow?
 
-## Is this the thing?
+Re-frame leaves this a little up in the air.
+Certainly, it's clear that you plug the data in via the standard event handling system, but outside that you're on your own.
+As well you should be!
+I don't think it would be wise to bake in any particular assumptions about how you want to connect to the outside world as far as their concerned.
 
-I don't know.
-Maybe.
+However, we're in a somewhat different situation.
+Assuming you're interested in using DataScript on clients, there's a decent chance you're interested in using DataScript or Datomic on the server.
+As such, wouldn't it be nice if there were some utilities for assisting with the transmission of datoms to and from server/client?
 
-I know other smart people have thought about this problem.
-I think I just happened to be able to build out the basic building blocks in such a way that we have something
-to work from, in dialogue, idea and implementation.
+Enter [Nikita Prokopov](http://tonsky.me)'s [The web after tomorrow](http://tonsky.me/blog/the-web-after-tomorrow/).
+In this blog post, Nikita paints a stunning vision of a future of web development in which we can seamlessly sync DataScript and Datomic databases subject to authorization and scoping filters.
+
+Datsync's goal is to fulfill this vision.
+
+## Stay tuned...
