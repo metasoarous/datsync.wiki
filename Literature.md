@@ -2,6 +2,19 @@ Review of literature on Datalog, tuple syncing, CRDTs etc, in relation to Datsyn
 
 Feel free to add a link, and once you've read, provide a contextual abstract/summary as pertains to the Datsync project.
 
+## Eve
+
+https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57
+
+http://witheve.com/
+
+## cqrs-server
+
+http://yuppiechef.github.io/cqrs-server/
+
+- similar to eve, but using onyx/kafka/datomic
+
+
 ## Differential Datalog
 
 https://github.com/frankmcsherry/blog/blob/master/posts/2016-06-21.md
