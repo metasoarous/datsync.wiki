@@ -3,6 +3,7 @@ Review of literature on Datalog, tuple syncing, CRDTs etc, in relation to Datsyn
 
 Feel free to add a link, and once you've read, provide a contextual abstract/summary as pertains to the Datsync project.
 
+## Table of Contents
 - [Similar Projects](#similar-projects)
 - [High Level Concepts](#high-level-concepts)
 - [Research Papers](#research-papers)
