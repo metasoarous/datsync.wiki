@@ -30,9 +30,9 @@ High level vision.
 
 [cqrs-server.git](https://github.com/Yuppiechef/cqrs-server)
 
-Doing things similar to Eve, but using onyx, kafka, and datomic.
-
 #### [Introduction to cqrs-server](http://yuppiechef.github.io/cqrs-server/)
+
+Doing things similar to Eve, but using onyx, kafka, and datomic.
 
 
 ## High Level Concepts
