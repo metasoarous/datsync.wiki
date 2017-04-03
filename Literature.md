@@ -5,7 +5,7 @@ Feel free to add a link, and once you've read, provide a contextual abstract/sum
 
 ## Similar Projects
 
-### Eve
+### [Eve](https://github.com/witheve/Eve)
 
 https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57
 
