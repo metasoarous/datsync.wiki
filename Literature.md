@@ -2,21 +2,23 @@ Review of literature on Datalog, tuple syncing, CRDTs etc, in relation to Datsyn
 
 Feel free to add a link, and once you've read, provide a contextual abstract/summary as pertains to the Datsync project.
 
-## Eve
+
+## Similar Projects
+
+### Eve
 
 https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57
 
 http://witheve.com/
-
-### [Data Denormalization is Broken](https://hackernoon.com/data-denormalization-is-broken-7b697352f405)
-
-- Proposes that data denormaliation engines (vaporware) need to be made, so that we can write code that is both efficiently run and easy to reason about while coding.
 
 ## cqrs-server
 
 http://yuppiechef.github.io/cqrs-server/ 
 - This one is doing things similar to Eve, but using onyx, kafka, and datomic `[:tags intro]`
 
+### [Data Denormalization is Broken](https://hackernoon.com/data-denormalization-is-broken-7b697352f405)
+
+- Proposes that data denormaliation engines (vaporware) need to be made, so that we can write code that is both efficiently run and easy to reason about while coding.
 
 ## Differential Datalog
 
