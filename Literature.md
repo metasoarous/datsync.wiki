@@ -56,6 +56,8 @@ https://github.com/frankmcsherry/differential-dataflow
 
 ### Magic Sets and Their Application to Data Integration
 
+[direct-link](http://www.wfaber.com/research/papers/icdt2005.pdf)
+
 https://link.springer.com/chapter/10.1007/978-3-540-30570-5_21
 
 
