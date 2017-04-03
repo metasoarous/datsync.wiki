@@ -8,7 +8,7 @@ https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a
 
 http://witheve.com/
 
-## [Data Denormalization is Broken](https://hackernoon.com/data-denormalization-is-broken-7b697352f405)
+### [Data Denormalization is Broken](https://hackernoon.com/data-denormalization-is-broken-7b697352f405)
 
 ## cqrs-server
 
