@@ -11,10 +11,13 @@ https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a
 
 http://witheve.com/
 
+
 ### [cqrs-server](https://github.com/Yuppiechef/cqrs-server)
 
+Doing things similar to Eve, but using onyx, kafka, and datomic.
+
 [Inro Blog](http://yuppiechef.github.io/cqrs-server/)
-- This one is doing things similar to Eve, but using onyx, kafka, and datomic
+
 
 ## High Level Concepts
 
