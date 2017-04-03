@@ -15,10 +15,10 @@ Feel free to add a link, and once you've read, provide a contextual abstract/sum
 ### [Eve](https://github.com/witheve/Eve)
 
 - [Overview](https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57)
-  * In-between implementation details and high level vision.
+  * In-between implementation details and high level vision
 
 - [With Eve](http://witheve.com/)  
-  * High level vision.
+  * High level vision
 
 
 
@@ -26,14 +26,14 @@ Feel free to add a link, and once you've read, provide a contextual abstract/sum
 
 Doing things similar to Eve, but using onyx, kafka, and datomic.
 
-[Inro Blog](http://yuppiechef.github.io/cqrs-server/)
+- [Inro Blog](http://yuppiechef.github.io/cqrs-server/)
 
 
 ## High Level Concepts
 
 ### [Data Denormalization is Broken](https://hackernoon.com/data-denormalization-is-broken-7b697352f405)
 
-- Proposes that data denormaliation engines (vaporware) need to be made, so that we can write code that is both efficiently run and easy to reason about while coding.
+- Proposes that data denormaliation engines (vaporware) need to be made, so that we can write code that is both efficiently run and easy to reason about while coding
 
 
 ## Research Papers
