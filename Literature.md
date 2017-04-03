@@ -25,12 +25,13 @@ Doing things similar to Eve, but using onyx, kafka, and datomic.
 
 - Proposes that data denormaliation engines (vaporware) need to be made, so that we can write code that is both efficiently run and easy to reason about while coding.
 
+
+## Research Papers
+
 ### Differential Datalog
 
 https://github.com/frankmcsherry/blog/blob/master/posts/2016-06-21.md
 
-
-## Research Papers
 
 ### Differential dataflow (blog)
 
