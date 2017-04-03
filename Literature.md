@@ -14,8 +14,8 @@ Feel free to add a link, and once you've read, provide a contextual abstract/sum
 
 ### [Eve](https://github.com/witheve/Eve)
 
-- [How Eve unifies your entire programming stack](https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57)
-  * In-between implementation details and high level vision
+#### [How Eve unifies your entire programming stack](https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57)
+In-between implementation details and high level vision
 
 - [With Eve](http://witheve.com/)  
   * High level vision
