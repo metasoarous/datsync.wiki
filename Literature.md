@@ -57,7 +57,7 @@ https://github.com/frankmcsherry/differential-dataflow
 ### Magic Sets and Their Application to Data Integration
 
 [Magic Sets and Their Application to Data Integration](http://www.wfaber.com/research/papers/icdt2005.pdf)
-[[alt]](https://link.springer.com/chapter/10.1007/978-3-540-30570-5_21)
+[[alt\]](https://link.springer.com/chapter/10.1007/978-3-540-30570-5_21)
 
 > Dealing with a co-NP-complete problem can appear unfeasible, or even crazy in
 a database setting where input may be very large. However, our present results show
