@@ -13,8 +13,8 @@ http://witheve.com/
 
 ### [cqrs-server](https://github.com/Yuppiechef/cqrs-server)
 
-http://yuppiechef.github.io/cqrs-server/ 
-- This one is doing things similar to Eve, but using onyx, kafka, and datomic `[:tags intro]`
+[Inro Blog](http://yuppiechef.github.io/cqrs-server/)
+- This one is doing things similar to Eve, but using onyx, kafka, and datomic
 
 ## High Level Concepts
 
