@@ -61,8 +61,7 @@ https://github.com/frankmcsherry/differential-dataflow
 
 > Dealing with a co-NP-complete problem can appear unfeasible, or even crazy in
 a database setting where input may be very large. However, our present results show
-that suitable optimization techniques can “localize” the computation and limit the inef-
-ficient (co-NP) computation to a very small fragment of the input, obtaining fast queryanswering,
+that suitable optimization techniques can “localize” the computation and limit the inefficient (co-NP) computation to a very small fragment of the input, obtaining fast queryanswering,
 even in a powerful data-integration framework.
 
 
