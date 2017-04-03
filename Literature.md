@@ -5,7 +5,7 @@ Feel free to add a link, and once you've read, provide a contextual abstract/sum
 
 - [Similar Projects](#similar-projects)
 - [High Level Concepts](#high-level-concepts)
-- [Research Papers(#research-papers)
+- [Research Papers](#research-papers)
 
 
 
