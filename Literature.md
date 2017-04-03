@@ -11,31 +11,35 @@ https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a
 
 http://witheve.com/
 
-## cqrs-server
+### cqrs-server
 
 http://yuppiechef.github.io/cqrs-server/ 
 - This one is doing things similar to Eve, but using onyx, kafka, and datomic `[:tags intro]`
+
+## High Level Concepts
 
 ### [Data Denormalization is Broken](https://hackernoon.com/data-denormalization-is-broken-7b697352f405)
 
 - Proposes that data denormaliation engines (vaporware) need to be made, so that we can write code that is both efficiently run and easy to reason about while coding.
 
-## Differential Datalog
+### Differential Datalog
 
 https://github.com/frankmcsherry/blog/blob/master/posts/2016-06-21.md
 
 
-## Differential dataflow (blog)
+## Research Papers
+
+### Differential dataflow (blog)
 
 https://github.com/frankmcsherry/differential-dataflow
 
 
-## Magic Sets and Their Application to Data Integration
+### Magic Sets and Their Application to Data Integration
 
 https://link.springer.com/chapter/10.1007/978-3-540-30570-5_21
 
 
-## More Efficient Datalog Queries: Subsumptive Tabling Beats Magic Sets
+### More Efficient Datalog Queries: Subsumptive Tabling Beats Magic Sets
 
 http://www3.cs.stonybrook.edu/~liu/papers/RuleQueryBeat-SIGMOD11.pdf
 
