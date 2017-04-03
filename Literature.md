@@ -11,7 +11,7 @@ http://witheve.com/
 ## cqrs-server
 
 http://yuppiechef.github.io/cqrs-server/ 
-- This one is doing things similar to Eve, but using onyx, kafka, and datomic [intro]
+- This one is doing things similar to Eve, but using onyx, kafka, and datomic `[:tags intro]`
 
 
 ## Differential Datalog
