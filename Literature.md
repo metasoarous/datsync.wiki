@@ -80,4 +80,5 @@ even in a powerful data-integration framework.
 - [Onyx 0.8.0: Automatic State Management](http://michaeldrogalis.github.io/jekyll/update/2015/11/12/Onyx-0.8.0-Automatic-State-Management.html) `[:blog]`
 - [The Environment as A Value](https://groups.google.com/forum/#!topic/clojure-dev/S8BawG7nzJA/discussion) `[:message-thread]`
 - [State Space Representation](https://en.m.wikipedia.org/wiki/State-space_representation) `[:wiki]`
+- [distributed-systems-and-the-end-of-the-api](https://writings.quilt.org/2014/05/12/distributed-systems-and-the-end-of-the-api/) `[:blog]`
 
