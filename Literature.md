@@ -8,10 +8,10 @@ Feel free to add a link, and once you've read, provide a contextual abstract/sum
 From the makers of LightTable. This is an interesting project as they have many overlapping concerns. We should keep ourselves informed.
 
 - [eve.git](https://github.com/witheve/Eve)
-- [How Eve unifies your entire programming stack](https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57)
+- [How Eve unifies your entire programming stack](https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57) `[:blog]`
   * In-between implementation details and high level vision
-  * [Flappy Eve](https://github.com/witheve/Eve/blob/master/examples/flappy.eve) `[:code]`
-- [With Eve](http://witheve.com/)
+- [Flappy Eve](https://github.com/witheve/Eve/blob/master/examples/flappy.eve) `[:code]`
+- [With Eve](http://witheve.com/) `[:blog]`
   * High level vision.
 
 
