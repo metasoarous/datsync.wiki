@@ -44,7 +44,7 @@ Doing things similar to Eve, but using onyx, kafka, and datomic.
 
 ## Magic Sets
 
-- [Magic Sets and Their Application to Data Integration (research)](http://www.wfaber.com/research/papers/icdt2005.pdf)
+- [Magic Sets and Their Application to Data Integration](http://www.wfaber.com/research/papers/icdt2005.pdf) `[:research]`
 [[alt](https://link.springer.com/chapter/10.1007/978-3-540-30570-5_21)]
 
 > Dealing with a co-NP-complete problem can appear unfeasible, or even crazy in
@@ -53,16 +53,16 @@ that suitable optimization techniques can “localize” the computation and lim
 even in a powerful data-integration framework.
 
 
-- [More Efficient Datalog Queries: Subsumptive Tabling Beats Magic Sets (research)](http://www3.cs.stonybrook.edu/~liu/papers/RuleQueryBeat-SIGMOD11.pdf)
+- [More Efficient Datalog Queries: Subsumptive Tabling Beats Magic Sets](http://www3.cs.stonybrook.edu/~liu/papers/RuleQueryBeat-SIGMOD11.pdf) `[:research]
 
 
 
 ## Other
 
 
-- [CSE 544 Principles of Database Management Systems (slides)](https://courses.cs.washington.edu/courses/cse544/16au/lectures/lecture05-datalog.pdf)
+- [CSE 544 Principles of Database Management Systems](https://courses.cs.washington.edu/courses/cse544/16au/lectures/lecture05-datalog.pdf) `[:slides]`
   * Includes the naive and semi-naive approaches
 - [The CALM Conjecture: reasoning about consistency](https://databeta.wordpress.com/2010/10/28/the-calm-conjecture-reasoning-about-consistency/) `[:intro :research]`
-- [Data Denormalization is Broken (blog)](https://hackernoon.com/data-denormalization-is-broken-7b697352f405)
+- [Data Denormalization is Broken](https://hackernoon.com/data-denormalization-is-broken-7b697352f405) `[:blog]`
   * Proposes that data denormaliation engines (vaporware) need to be made, so that we can write code that is both efficiently run and easy to reason about while coding. Eve guys are thinking this way.
 
