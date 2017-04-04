@@ -23,7 +23,7 @@ Doing things similar to Eve, but using onyx, kafka, and datomic.
 
 - [cqrs-server.git](https://github.com/Yuppiechef/cqrs-server)
 
-- [Introduction to cqrs-server (blog)](http://yuppiechef.github.io/cqrs-server/)
+- [Introduction to cqrs-server](http://yuppiechef.github.io/cqrs-server/) `[:blog]`
 
 
 
@@ -31,13 +31,13 @@ Doing things similar to Eve, but using onyx, kafka, and datomic.
 
 - [differential-dataflow.git](https://github.com/frankmcsherry/differential-dataflow)
 
-- [Differential Datalog (blog)](https://github.com/frankmcsherry/blog/blob/master/posts/2016-06-21.md)
+- [Differential Datalog](https://github.com/frankmcsherry/blog/blob/master/posts/2016-06-21.md) `[:blog]`
   * Examples are in Datalog
 
-- [Introduction to differential dataflow, part 1 (blog)](https://github.com/frankmcsherry/blog/blob/master/posts/2015-09-29.md)
+- [Introduction to differential dataflow, part 1](https://github.com/frankmcsherry/blog/blob/master/posts/2015-09-29.md) `[:blog]`
   * Examples are in Rust
 
-- [Introduction to differential dataflow, part 2 (blog)](https://github.com/frankmcsherry/blog/blob/master/posts/2015-11-27.md)
+- [Introduction to differential dataflow, part 2](https://github.com/frankmcsherry/blog/blob/master/posts/2015-11-27.md) `[:blog]`
   * Examples are in Rust
 
 
@@ -53,7 +53,7 @@ that suitable optimization techniques can “localize” the computation and lim
 even in a powerful data-integration framework.
 
 
-- [More Efficient Datalog Queries: Subsumptive Tabling Beats Magic Sets](http://www3.cs.stonybrook.edu/~liu/papers/RuleQueryBeat-SIGMOD11.pdf) `[:research]
+- [More Efficient Datalog Queries: Subsumptive Tabling Beats Magic Sets](http://www3.cs.stonybrook.edu/~liu/papers/RuleQueryBeat-SIGMOD11.pdf) `[:research]`
 
 
 
