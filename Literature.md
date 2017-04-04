@@ -10,7 +10,7 @@ From the makers of LightTable. This is an interesting project as they have many 
 - [eve.git](https://github.com/witheve/Eve)
 - [How Eve unifies your entire programming stack](https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57)
   * In-between implementation details and high level vision
-- [Flappy Eve](https://github.com/witheve/Eve/blob/master/examples/flappy.eve) `[:code]`
+  * [Flappy Eve](https://github.com/witheve/Eve/blob/master/examples/flappy.eve) `[:code]`
 - [With Eve](http://witheve.com/)
   * High level vision.
 
