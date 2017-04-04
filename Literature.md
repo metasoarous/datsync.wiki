@@ -62,7 +62,7 @@ even in a powerful data-integration framework.
 
 - [CSE 544 Principles of Database Management Systems (slides)](https://courses.cs.washington.edu/courses/cse544/16au/lectures/lecture05-datalog.pdf)
   * Includes the naive and semi-naive approaches
-- [The CALM Conjecture: reasoning about consistency](https://databeta.wordpress.com/2010/10/28/the-calm-conjecture-reasoning-about-consistency/)(intro, research)
+- [The CALM Conjecture: reasoning about consistency](https://databeta.wordpress.com/2010/10/28/the-calm-conjecture-reasoning-about-consistency/) `[:intro :research]`
 - [Data Denormalization is Broken (blog)](https://hackernoon.com/data-denormalization-is-broken-7b697352f405)
   * Proposes that data denormaliation engines (vaporware) need to be made, so that we can write code that is both efficiently run and easy to reason about while coding. Eve guys are thinking this way.
 
