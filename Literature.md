@@ -72,7 +72,7 @@ even in a powerful data-integration framework.
 - [GraphQL](http://graphql.org/) `[:doc]`
 - [Data Denormalization is Broken](https://hackernoon.com/data-denormalization-is-broken-7b697352f405) `[:blog]`
   * Proposes that data denormaliation engines (vaporware) need to be made, so that we can write code that is both efficiently run and easy to reason about while coding. Eve guys are thinking this way.
-- [Secure Scuttlebutt](http://scuttlebot.io/more/protocols/secure-scuttlebutt.html)
+- [Secure Scuttlebutt](http://scuttlebot.io/more/protocols/secure-scuttlebutt.html) `[:doc]`
 - [https://github.com/ipfs/research-CRDT](https://github.com/ipfs/research-CRDT)
 - [hitchhiker-tree.git](https://github.com/datacrypt-project/hitchhiker-tree)
 - [Streamlog](http://web.cs.ucla.edu/~zaniolo/papers/streamlogVienna.pdf) `[:research]`
