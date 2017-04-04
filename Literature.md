@@ -26,6 +26,11 @@ Doing things similar to Eve, but using onyx, kafka, and datomic.
 - [Introduction to cqrs-server (blog)](http://yuppiechef.github.io/cqrs-server/)
 
 
+## Datalog
+
+- [CSE 544 Principles of Database Management Systems (slides)](https://courses.cs.washington.edu/courses/cse544/16au/lectures/lecture05-datalog.pdf)
+  * Includes the naive and semi-naive approaches
+
 
 ## Differential Dataflow
 
