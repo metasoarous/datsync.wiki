@@ -27,7 +27,7 @@ Doing things similar to Eve, but using onyx, kafka, and datomic.
 
 ## Differential Dataflow
 
-- [differential-dataflow.git](https://github.com/frankmcsherry/differential-dataflow)
+- [differential-dataflow.git](https://github.com/frankmcsherry/differential-dataflow) `[:code]`
 
 - [Differential Datalog](https://github.com/frankmcsherry/blog/blob/master/posts/2016-06-21.md) `[:blog]`
   * Examples are in Datalog
