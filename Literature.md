@@ -5,6 +5,8 @@ Feel free to add a link, and once you've read, provide a contextual abstract/sum
 
 ## Eve
 
+From the makers of LightTable. This is an interesting project as they have many overlapping concerns. We should keep ourselves informed.
+
 - [eve.git](https://github.com/witheve/Eve)
 
 - [How Eve unifies your entire programming stack](https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57)
