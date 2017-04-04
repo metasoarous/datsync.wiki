@@ -79,4 +79,5 @@ even in a powerful data-integration framework.
 - [Streamlog](http://web.cs.ucla.edu/~zaniolo/papers/streamlogVienna.pdf) `[:research]`
 - [Onyx 0.8.0: Automatic State Management](http://michaeldrogalis.github.io/jekyll/update/2015/11/12/Onyx-0.8.0-Automatic-State-Management.html) `[:blog]`
 - [The Environment as A Value](https://groups.google.com/forum/#!topic/clojure-dev/S8BawG7nzJA/discussion) `[:message-thread]`
+- [State Space Representation](https://en.m.wikipedia.org/wiki/State-space_representation) `[:wiki]`
 
