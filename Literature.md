@@ -7,7 +7,7 @@ Feel free to add a link, and once you've read, provide a contextual abstract/sum
 
 From the makers of LightTable. This is an interesting project as they have many overlapping concerns. We should keep ourselves informed.
 
-- [eve.git](https://github.com/witheve/Eve)
+- [eve.git](https://github.com/witheve/Eve) `[:code]`
 - [How Eve unifies your entire programming stack](https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57) `[:blog]`
   * In-between implementation details and high level vision
 - [Flappy Eve](https://github.com/witheve/Eve/blob/master/examples/flappy.eve) `[:code]`
@@ -19,7 +19,7 @@ From the makers of LightTable. This is an interesting project as they have many 
 
 Doing things similar to Eve, but using onyx, kafka, and datomic.
 
-- [cqrs-server.git](https://github.com/Yuppiechef/cqrs-server)
+- [cqrs-server.git](https://github.com/Yuppiechef/cqrs-server) `[:code]`
 
 - [Introduction to cqrs-server](http://yuppiechef.github.io/cqrs-server/) `[:blog]`
 
@@ -74,7 +74,7 @@ even in a powerful data-integration framework.
   * Proposes that data denormaliation engines (vaporware) need to be made, so that we can write code that is both efficiently run and easy to reason about while coding. Eve guys are thinking this way.
 - [Secure Scuttlebutt](http://scuttlebot.io/more/protocols/secure-scuttlebutt.html) `[:doc]`
 - [https://github.com/ipfs/research-CRDT](https://github.com/ipfs/research-CRDT)
-- [hitchhiker-tree.git](https://github.com/datacrypt-project/hitchhiker-tree)
+- [hitchhiker-tree.git](https://github.com/datacrypt-project/hitchhiker-tree) `[:code]`
 - [Streamlog](http://web.cs.ucla.edu/~zaniolo/papers/streamlogVienna.pdf) `[:research]`
 - [Onyx 0.8.0: Automatic State Management](http://michaeldrogalis.github.io/jekyll/update/2015/11/12/Onyx-0.8.0-Automatic-State-Management.html) `[:blog]`
 - [The Environment as A Value](https://groups.google.com/forum/#!topic/clojure-dev/S8BawG7nzJA/discussion) `[:message-thread]`
