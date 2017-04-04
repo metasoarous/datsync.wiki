@@ -19,10 +19,11 @@ From the makers of LightTable. This is an interesting project as they have many 
 
 ## cqrs-server
 
+Doing things similar to Eve, but using onyx, kafka, and datomic.
+
 - [cqrs-server.git](https://github.com/Yuppiechef/cqrs-server)
 
-- [Introduction to cqrs-server](http://yuppiechef.github.io/cqrs-server/)
-  * Doing things similar to Eve, but using onyx, kafka, and datomic.
+- [Introduction to cqrs-server (blog)](http://yuppiechef.github.io/cqrs-server/)
 
 
 
