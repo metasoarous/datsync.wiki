@@ -81,4 +81,5 @@ even in a powerful data-integration framework.
 - [The Environment as A Value](https://groups.google.com/forum/#!topic/clojure-dev/S8BawG7nzJA/discussion) `[:message-thread]`
 - [State Space Representation](https://en.m.wikipedia.org/wiki/State-space_representation) `[:wiki]`
 - [distributed-systems-and-the-end-of-the-api](https://writings.quilt.org/2014/05/12/distributed-systems-and-the-end-of-the-api/) `[:blog]`
+- [Deconstructing CCS and CSP: Asynchronous Communication, Fairness, and Full Abstraction](http://www.cs.cmu.edu/afs/cs/Web/People/brookes/papers/mfps16paper.pdf) `[:research]`
 
