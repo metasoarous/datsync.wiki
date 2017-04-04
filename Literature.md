@@ -59,6 +59,12 @@ even in a powerful data-integration framework.
 
 
 
+## Propagators
+
+- [Gerry Sussman - We Really Don't Know How to Compute!](https://www.youtube.com/watch?v=O3tVctB_VSU) `[:video]`
+- [Lambda Jam 2016 Edward Kmett- Propagators](https://www.youtube.com/watch?v=acZkF6Q2XKs) `[:video]`
+
+
 ## Other
 
 
@@ -71,5 +77,4 @@ even in a powerful data-integration framework.
 - [https://github.com/ipfs/research-CRDT](https://github.com/ipfs/research-CRDT)
 - [hitchhiker-tree.git](https://github.com/datacrypt-project/hitchhiker-tree)
 - [Streamlog](http://web.cs.ucla.edu/~zaniolo/papers/streamlogVienna.pdf) `[:research]`
-- [Lambda Jam 2016 Edward Kmett- Propagators](https://www.youtube.com/watch?v=acZkF6Q2XKs) `[:video]`
 
