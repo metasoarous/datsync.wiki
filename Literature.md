@@ -34,7 +34,7 @@ Doing things similar to Eve, but using onyx, kafka, and datomic.
 - [Differential Datalog](https://github.com/frankmcsherry/blog/blob/master/posts/2016-06-21.md) `[:blog]`
   * Examples are in Datalog
 
-- [Differential dataflow](https://www.microsoft.com/en-us/research/wp-content/uploads/2013/01/differentialdataflow.pdf) `[:research]` [alt](https://www.microsoft.com/en-us/research/publication/differential-dataflow/)
+- [Differential dataflow](https://www.microsoft.com/en-us/research/wp-content/uploads/2013/01/differentialdataflow.pdf) `[:research]` [[alt](https://www.microsoft.com/en-us/research/publication/differential-dataflow/)]
 
 - [Introduction to differential dataflow, part 1](https://github.com/frankmcsherry/blog/blob/master/posts/2015-09-29.md) `[:blog]`
   * Examples are in Rust
