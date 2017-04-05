@@ -9,8 +9,8 @@ From the makers of LightTable. This is an interesting project as they have many 
 
 - [eve.git](https://github.com/witheve/Eve) `[:code]`
 - [How Eve unifies your entire programming stack](https://hackernoon.com/how-eve-unifies-your-entire-programming-stack-900ca80c58a7?gi=e5205d415f57) `[:blog]`
-  * [Part 3](https://hackernoon.com/throwing-off-our-scope-chains-7567beb2d0b6) Explains that they are getting rid of Lexical Scoping (no nested lets) because they are bad for debugging. They're not sure if this is a good idea in all cases, but they are pretty sure it's good for basic data processing.
-  * [Part 4](https://hackernoon.com/smalltalk-and-protein-programming-4da245ac93e2) They have an alternative to event programming they call protein programming. Basically all blocks of code are unordered and wait around for certain data conditions before they operate. It's the [blackboard](https://en.wikipedia.org/wiki/Blackboard_system) pattern.
+  * [Part 3](https://hackernoon.com/throwing-off-our-scope-chains-7567beb2d0b6) Explains that they are getting rid of Lexical Scoping (no nested lets) because they are bad for debugging. They're not sure if this is a good idea in all cases, but they are pretty sure it's good for basic data processing
+  * [Part 4](https://hackernoon.com/smalltalk-and-protein-programming-4da245ac93e2) They have an alternative to event programming they call protein programming. Basically all blocks of code are unordered and wait around for certain data conditions before they operate. It's the [blackboard](https://en.wikipedia.org/wiki/Blackboard_system) pattern
 - [Flappy Eve](https://github.com/witheve/Eve/blob/master/examples/flappy.eve) `[:code]`
 - [With Eve](http://witheve.com/) `[:doc]`
 
