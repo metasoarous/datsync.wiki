@@ -26,6 +26,12 @@ Doing things similar to Eve, but using onyx, kafka, and datomic.
 
 
 
+## Om (next)
+
+- [server side rendering](https://anmonteiro.com/2016/09/om-next-server-side-rendering/)
+
+
+
 ## Differential Dataflow
 
 - [differential-dataflow.git](https://github.com/frankmcsherry/differential-dataflow) `[:code]`
