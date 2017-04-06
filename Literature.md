@@ -15,7 +15,104 @@ From the makers of LightTable. This is an interesting project as they have many 
 - [With Eve](http://witheve.com/) `[:doc]`
 - [Experiments in visual programming](https://github.com/witheve/eve-experiments/blob/master/design/visualProgramming.md) `[:blog]`
 
+Eve consists of a runtime that efficiently compiles the queries to a language build around `Changes`:
 
+### Changes
+
+~~~typescript
+//------------------------------------------------------------------------
+// Changes
+//------------------------------------------------------------------------
+
+// Because Eve's runtime is incremental from the ground up, the primary unit of
+// information in the runtime is a Change. The content of a change is in the
+// form of "triples," a tuple of entity, attribute, and value (or in the RDF
+// world, subject, object, predicate). For example, if we wanted to talk about
+// my age, we might have a triple of ("chris", "age", 30). Beyond the content
+// of the change, we also want to know who created this change and what
+// transaction it came from. This gives us enough information to work out the
+// provenance of this information, which is very useful for debugging as well
+// as doing clever things around verification and trust. The final two pieces
+// of information in a change are the round and count, which are used to help
+// us maintain our program incrementally. Because Eve runs all blocks to
+// fixedpoint, a single change may cause multiple "rounds" of evaluation which
+// introduce more changes. By tracking what round these changes happened in, we
+// can do some clever reconciling to handle removal inside recursive rules
+// efficiently, which we'll go into more depth later. Count tells us how many
+// of these triples we are adding or, if the number is negative, removing from
+// the system.
+~~~
+
+
+https://github.com/witheve/Eve/blob/master/src/runtime/runtime.ts#L431
+
+### Joins
+~~~typescript
+//------------------------------------------------------------------------
+// Joins
+//------------------------------------------------------------------------
+
+// Buckle up, we're going for a ride.
+//
+// Now that we have a change representation, we need to actually do something
+// with it. Eve is a relational language, which means the primary action in
+// the language is to join tuples together. Unlike in most relational databases
+// where we might do joins by looking at full relations pair-wise and joining
+// them together, we need to operate on changes and we want to sidestep the
+// cost of figuring out a good query plan for the pair-wise joins. Both of
+// these properties require us to look at joins very differently than we
+// normally would in say Postgres. Instead, we're going to use a magical join
+// algorithm called Generic Join [1] and extend it to work on incremental
+// changes instead of just fully realized relations.
+//
+// The core idea behind Generic Join is that instead of breaking a query down
+// into a set of binary joins on relations, we look at each unique variable in
+// the query and have all of the relations that might say something about that
+// variable do an intersection. Let's look at an example:
+//
+//  people(person-id, name)
+//  dogs(person-id, dog-name, dog-age)
+//
+// Here we have two relations we want to join together: "people" and "dogs".
+// The people relation has two fields that are represented by the variables
+// "person-id" and "name." The dogs relation has three fields: "person-id",
+// "dog-name", and "dog-age." In postgres, we'd take these two relations and do
+// a hash or merge join based on the first column of each. In generic join we
+// look at all the variables we need to solve for, in this case four of them,
+// and then ask each relation which variable they could propose values for.
+// These proposals include not just what variable this relation could solve
+// for, but also an estimate of how many values the variable would have. In the
+// interest of doing the least amount of work possible, we select the proposal
+// with the smallest estimate and then for each proposed value of the variable,
+// we ask all the other relations if they "accept" the value.  If they do, we
+// recursively solve for the rest of the variables in depth-first fashion.
+//
+// In this algorithm, each relation acts as a constraint on the space of
+// valid solutions. We don't just look at every row in the people table or
+// every row in the dogs table, but instead look at the unique values per
+// variable given some set of already solved variables. We call that
+// solved set of variables a "prefix". So when we ask a constraint to propose
+// values, we hand it the prefix and ask it which variable it would solve for
+// next. We then ask each constraint if they accept the new prefix and continue
+// to solve for the rest of the variables. By selecting the proposal with the
+// smallest estimate, we can make some interesting guarantees about the upper
+// bound [2] of the work we will do to satisfy our join and we side step the
+// need for the insanely complex query planners that exist in most commercial
+// databases. An interesting aspect of this algorithm is that it's basically
+// making planning decisions for every unique value of a variable, which means
+// that it is resilient to the high skew you often end up with in real-world
+// data.
+//
+// So the key parts of Generic Join are prefixes, constraints, and proposals,
+// which we'll start to layout below. We'll talk more about the ways we have
+// to change Generic Join to make it work incrementally later.
+//
+// [1]: Generic Join is presented in "Skew Strikes Back: New Developments in
+//      the Theory of Join Algorithms" https://arxiv.org/abs/1310.3314
+// [2]: "Worst-case Optimal Join Algorithms "https://arxiv.org/abs/1203.1952
+
+
+~~~
 
 ## cqrs-server
 
