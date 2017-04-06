@@ -13,6 +13,7 @@ From the makers of LightTable. This is an interesting project as they have many 
   * [Part 4](https://hackernoon.com/smalltalk-and-protein-programming-4da245ac93e2) They have an alternative to event programming they call protein programming. Basically all blocks of code are unordered and wait around for certain data conditions before they operate. It's the [blackboard](https://en.wikipedia.org/wiki/Blackboard_system) pattern
 - [Flappy Eve](https://github.com/witheve/Eve/blob/master/examples/flappy.eve) `[:code]`
 - [With Eve](http://witheve.com/) `[:doc]`
+- [Experiments in visual programming](https://github.com/witheve/eve-experiments/blob/master/design/visualProgramming.md) `[:blog]`
 
 
 
