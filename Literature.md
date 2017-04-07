@@ -123,6 +123,10 @@ Doing things similar to Eve, but using onyx, kafka, and datomic.
 - [Introduction to cqrs-server](http://yuppiechef.github.io/cqrs-server/) `[:blog]`
 
 
+## Dedalus
+[Dedalus: Datalog in Time and Space](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-173.pdf) `[:research]`
+
+
 
 ## Om (next)
 
