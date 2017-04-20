@@ -149,6 +149,9 @@ Doing things similar to Eve, but using onyx, kafka, and datomic.
 - [Introduction to differential dataflow, part 2](https://github.com/frankmcsherry/blog/blob/master/posts/2015-11-27.md) `[:blog]`
   * Examples are in Rust
 
+- [Foundations of Differential Dataflow](https://users.soe.ucsc.edu/~abadi/Papers/differential_revision-app.pdf) `[:research]`
+
+- [Naiad: A Timely Dataflow System](http://delivery.acm.org/10.1145/2530000/2522738/p439-murray.pdf?ip=45.37.162.8&id=2522738&acc=OA&key=4D4702B0C3E38B35%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35%2EC42B82B87617960C&CFID=752904708&CFTOKEN=76767327&__acm__=1492653193_d9c265e37f391ee307bedb9d3d6a1cf9) `[:research]` [alt](http://dl.acm.org/citation.cfm?id=2522738)
 
 
 ## Magic Sets
