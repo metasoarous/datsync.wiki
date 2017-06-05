@@ -1,3 +1,3 @@
 Welcome to the datsync wiki!
 
-Feel free to add whatever you like here that might be useful.
+You may find the [[Literature]] section to be of particular interest. This is a place for aggregating references and digests of the ideas relevant to the problem space of Datsync and Datsys.
