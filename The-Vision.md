@@ -34,7 +34,7 @@ However, when we do this we sort of wave our hands and say "think of the atom as
 But an atom is sort of an ad-hoc db.
 It has (limited but sufficient) transaction semantics, but doesn't care about the data inside.
 In general, the data itself is just some typical Clojure data structure, like a tree of maps and vectors.
-While this is typically fine for starters, for anything but the most trivial of apps, we almost invariably end up need to deal with relationships between data in different parts of our data structure.
+While this is typically fine for starters, for anything but the most trivial of apps, we need to deal with the relationships between the different parts of our data structure.
 In other words, we end up wanting something a little more than an _ad-hoc_ database.
 
 DataScript commendably fills the gap.
