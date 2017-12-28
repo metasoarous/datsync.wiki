@@ -1,3 +1,12 @@
 Welcome to the datsync wiki!
 
-You may find the [[Literature]] section to be of particular interest. This is a place for aggregating references and digests of the ideas relevant to the problem space of Datsync and Datsys.
+If you're interested in what's going on with Datsys as a whole, you should take a look at the [Datsys Wiki](https://github.com/metasoarous/datsys/wiki).
+
+If you're interested specifically in Datsync as standalone thing outside of Datsys, this wiki is the place to be.
+
+First, you may be interested to check out:
+
+* [[Literature]] - Aggregation of references and digests of relevant ideas
+* [[The Vision]] - Conceptual background and inspiration
+
+More to come...
