@@ -155,6 +155,16 @@ Doing things similar to Eve, but using onyx, kafka, and datomic.
 
 - [Traceable Data Types](http://people.cs.uchicago.edu/~duru/papers/traceable-pldi10.pdf) `[:research]` Very similar approach to diff dataflow, but more functional.
 
+## Differential/Neural Computation
+
+- [Programming with a differentiable Fourth Interpreter](https://www.google.com/url?sa=t&source=web&rct=j&url=https://arxiv.org/pdf/1605.06640&ved=2ahUKEwjv8M23uMnYAhWox4MKHb5iDacQFjABegQICBAB&usg=AOvVaw2xPwgyTcqfBMOEDjfCeX9n) `[:research]` This paper presents a completely numerically differentiable, fourth interpreter. This allows the engineer to provide prior data and parts of the code which they would like approximated. Using the same techniques for optimizing a neural network (it's built on tensorflow) the interpreter is able to approximate the specified unit of code. While not directly related to stream processing this paper sheds some light on the properties that one desires in a derivative, namely being able to use the derivative to incorporate prior knowledge to approximate unknown units of code.
+
+- [End-to-End Differentiable Proving](https://arxiv.org/pdf/1705.11040.pdf) `[:research]` A differentiable technique for representing atoms as dense vectors and chaining them via recursive combination. The result is a structure that represents the relationship between the atoms in a way that is differentiable with respect to the particular representation of the relationship. This allows us to optimize the representation. In the context of streaming data, it may be interesting to apply the same technique to deduce stream processing primitive which exposes datoms which satisfies the demands an given query.
+
+
+- 
+
+
 
 ## Magic Sets
 
