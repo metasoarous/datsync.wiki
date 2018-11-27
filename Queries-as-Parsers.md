@@ -14,9 +14,11 @@ If we can figure out a mapping then we can use a packrat parser to do the traces
 
 # Mildly context sensitive
 There are a few good candidates for adding context to queries aka datview (or maybe even for syncing queries)
-### [Tree-adjoining grammar](https://en.wikipedia.org/wiki/Tree-adjoining_grammar)
+### Tree-adjoining grammar
+- https://en.wikipedia.org/wiki/Tree-adjoining_grammar
 - http://www.let.rug.nl/~vannoord/papers/diss/diss/node59.html
-### [Combinatory categorial grammar](https://en.wikipedia.org/wiki/Combinatory_categorial_grammar)
+### Combinatory categorial grammar
+- https://en.wikipedia.org/wiki/Combinatory_categorial_grammar
 ## slightly more complex
 - [Indexed Language](https://en.wikipedia.org/wiki/Indexed_language)
 ## more complex
