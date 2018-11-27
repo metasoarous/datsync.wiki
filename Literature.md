@@ -6,6 +6,7 @@ Feel free to add a link, and once you've read, provide a contextual abstract/sum
 # Ideas
 
 [Queries as Parsers](https://github.com/metasoarous/datsync/wiki/Queries-as-Parsers)
+[Relative Keywords](Relative-Keywords)
 
 
 ## Eve
