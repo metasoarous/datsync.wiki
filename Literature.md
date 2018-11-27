@@ -3,6 +3,9 @@ Review of literature on Datalog, tuple syncing, CRDTs etc, in relation to Datsyn
 
 Feel free to add a link, and once you've read, provide a contextual abstract/summary as pertains to the Datsync project.
 
+## Ideas
+
+
 ## Eve
 
 From the makers of LightTable. This is an interesting project as they have many overlapping concerns. We should keep ourselves informed.
