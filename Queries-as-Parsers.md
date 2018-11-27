@@ -12,7 +12,7 @@ Queries plus rules may be equivalent to a [Parsing Expression Grammar](https://e
 
 If we can figure out a mapping then we can use a packrat parser to do the traces.
 
-# Mildly context sensitive languages
+# Mildly context sensitive
 https://en.wikipedia.org/wiki/Mildly_context-sensitive_grammar_formalism
 
 There are a few good candidates for adding context to queries aka datview (or maybe even for syncing queries)
