@@ -3,7 +3,9 @@ Review of literature on Datalog, tuple syncing, CRDTs etc, in relation to Datsyn
 
 Feel free to add a link, and once you've read, provide a contextual abstract/summary as pertains to the Datsync project.
 
-## Ideas
+# Ideas
+
+[Queries as Parsers](https://github.com/metasoarous/datsync/wiki/Queries-as-Parsers)
 
 
 ## Eve
