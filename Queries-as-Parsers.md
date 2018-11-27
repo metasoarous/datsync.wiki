@@ -6,8 +6,10 @@ I think pull expression are equivalent to regular expressions in their expressiv
 
 # PEG Queries
 Queries plus rules may be equivalent to a [Parsing Expression Grammar](https://en.wikipedia.org/wiki/Parsing_expression_grammar).
-Terminals - Strings, blobs, dates, etc
-Nonterminals - refs/entities
+
+- Terminals - Strings, blobs, dates, etc
+- Nonterminals - refs/entities
+
 If we can figure out a mapping then we can use a packrat parser to do the traces.
 
 # Mildly context sensitive
