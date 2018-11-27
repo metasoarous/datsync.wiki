@@ -13,12 +13,16 @@ Queries plus rules may be equivalent to a [Parsing Expression Grammar](https://e
 If we can figure out a mapping then we can use a packrat parser to do the traces.
 
 # Mildly context sensitive
+https://en.wikipedia.org/wiki/Mildly_context-sensitive_grammar_formalism
+
 There are a few good candidates for adding context to queries aka datview (or maybe even for syncing queries)
+
 ### Tree-adjoining grammar
 - https://en.wikipedia.org/wiki/Tree-adjoining_grammar
 - http://www.let.rug.nl/~vannoord/papers/diss/diss/node59.html
 ### Combinatory categorial grammar
 - https://en.wikipedia.org/wiki/Combinatory_categorial_grammar
+### https://en.wikipedia.org/wiki/Indexed_grammar#Linear_indexed_grammars
 ## slightly more complex
 - [Indexed Language](https://en.wikipedia.org/wiki/Indexed_language)
 ## more complex
