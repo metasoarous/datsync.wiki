@@ -14,9 +14,9 @@ If we can figure out a mapping then we can use a packrat parser to do the traces
 There are a few good candidates for adding context to queries aka datview (or maybe even for syncing queries)
 - [Tree-adjoining grammar](https://en.wikipedia.org/wiki/Tree-adjoining_grammar)
 - [Combinatory categorial grammar](https://en.wikipedia.org/wiki/Combinatory_categorial_grammar)
-slightly more complex:
+## slightly more complex
 - [Indexed Language](https://en.wikipedia.org/wiki/Indexed_language)
-more complex
+## more complex
 - [LCFR](https://en.wikipedia.org/wiki/Generalized_context-free_grammar#Linear_Context-free_Rewriting_Systems_(LCFRSs))
 
 # Some Parser Bulding Block Concepts
