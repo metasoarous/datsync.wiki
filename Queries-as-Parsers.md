@@ -22,10 +22,12 @@ There are a few good candidates for adding context to queries aka datview (or ma
 - http://www.let.rug.nl/~vannoord/papers/diss/diss/node59.html
 ### Combinatory categorial grammar
 - https://en.wikipedia.org/wiki/Combinatory_categorial_grammar
-### https://en.wikipedia.org/wiki/Indexed_grammar#Linear_indexed_grammars
-## slightly more complex
-- [Indexed Language](https://en.wikipedia.org/wiki/Indexed_language)
-## more complex
+### Linear Indexed Grammar
+- https://en.wikipedia.org/wiki/Indexed_grammar#Linear_indexed_grammars
+
+### Indexed Language
+- (https://en.wikipedia.org/wiki/Indexed_language)
+
 - [LCFR](https://en.wikipedia.org/wiki/Generalized_context-free_grammar#Linear_Context-free_Rewriting_Systems_(LCFRSs))
 
 # Some Parser Bulding Block Concepts
