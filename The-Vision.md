@@ -3,7 +3,7 @@
 
 Stop right now and go do two things:
 Read the re-frame README, then watch the video the author keeps going on about (Turning the database inside
-out with apache samsa).
+out with apache samza).
 
 From the re-frame README (discussing the qualification of describing re-frame as FRP-like in nature):
 
